@@ -15,6 +15,7 @@ jobs:
       packages: write
     uses: HydrologicEngineeringCenter/dotnet-workflows/.github/workflows/snapshot.yml@main
     with:
+      dotnet-version: '11.0.x'
       project-names: Consequences
       version: '0.1.0'
       nuget-source: https://nuget.pkg.github.com/HydrologicEngineeringCenter/index.json

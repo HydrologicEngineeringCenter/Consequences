@@ -8,4 +8,5 @@ jobs:
   build:
     uses: HydrologicEngineeringCenter/dotnet-workflows/.github/workflows/integration.yml@main
     with:
+      dotnet-version: '11.0.x'
       run-tests: true
