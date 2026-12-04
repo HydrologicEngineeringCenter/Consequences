@@ -21,8 +21,8 @@ namespace Consequences.Benchmarks
         public int StructureCount;
 
         private LifeLossBuilding[] _buildings = Array.Empty<LifeLossBuilding>();
-        private EvacuationParameters _parameters;
-        private EmergencyPlanningZone _emergencyPlanningZone;
+        private EvacuationParameters _parameters = null!;
+        private EmergencyPlanningZone _emergencyPlanningZone = null!;
 
         private float[] _depths = Array.Empty<float>();
         private float[] _velocities = Array.Empty<float>();

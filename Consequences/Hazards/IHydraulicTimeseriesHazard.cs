@@ -2,7 +2,7 @@ namespace Consequences.Hazards;
 
 public interface IHydraulicTimeseriesHazard : IDepthVelocityHazard
 {
-    // <summary>
+    /// <summary>
     /// Array of times for depth and velocity in minutes from hydraulic start.
     /// </summary>
     public float[] TimeMinutes { get; }
