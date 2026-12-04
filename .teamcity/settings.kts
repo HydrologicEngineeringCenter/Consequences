@@ -116,7 +116,7 @@ object SetVersion : BuildType({
 
     requirements {
         contains("teamcity.agent.name", "windows")
-        exists("DotNetCoreSDK9.0_Path")
+        exists("DotNetCoreSDK11.0_Path")
     }
 })
 
@@ -214,8 +214,8 @@ object Build_Compile : BuildType({
     description = "Builds the solution at the chain's version and publishes the two packable assemblies for signing."
 
     artifactRules = """
-        Consequences/bin/Release/net9.0/Consequences.dll => TO_BE_SIGNED
-        Consequences.Network/bin/Release/net9.0/Consequences.Network.dll => TO_BE_SIGNED
+        Consequences/bin/Release/net11.0/Consequences.dll => TO_BE_SIGNED
+        Consequences.Network/bin/Release/net11.0/Consequences.Network.dll => TO_BE_SIGNED
     """.trimIndent()
     buildNumberPattern = "%Version%"
 
@@ -247,7 +247,7 @@ object Build_Compile : BuildType({
 
     requirements {
         contains("teamcity.agent.name", "windows")
-        exists("DotNetCoreSDK9.0_Path")
+        exists("DotNetCoreSDK11.0_Path")
     }
 })
 
@@ -299,8 +299,8 @@ object Build_Pack : BuildType({
                     # packages produced by the next step carry signed DLLs. dotnet pack --no-build
                     # then packs exactly what is sitting in bin/.
                     ${'$'}map = @{
-                        "signed\Consequences.dll"         = "Consequences\bin\Release\net9.0\Consequences.dll"
-                        "signed\Consequences.Network.dll" = "Consequences.Network\bin\Release\net9.0\Consequences.Network.dll"
+                        "signed\Consequences.dll"         = "Consequences\bin\Release\net11.0\Consequences.dll"
+                        "signed\Consequences.Network.dll" = "Consequences.Network\bin\Release\net11.0\Consequences.Network.dll"
                     }
                     
                     foreach (${'$'}src in ${'$'}map.Keys) {
@@ -341,7 +341,7 @@ object Build_Pack : BuildType({
 
     requirements {
         contains("teamcity.agent.name", "windows")
-        exists("DotNetCoreSDK9.0_Path")
+        exists("DotNetCoreSDK11.0_Path")
     }
 })
 
@@ -379,7 +379,7 @@ object Build_Test : BuildType({
 
     requirements {
         contains("teamcity.agent.name", "windows")
-        exists("DotNetCoreSDK9.0_Path")
+        exists("DotNetCoreSDK11.0_Path")
     }
 })
 
@@ -491,7 +491,7 @@ object Deploy_PushNuGets : BuildType({
 
     requirements {
         contains("teamcity.agent.name", "windows")
-        exists("DotNetCoreSDK9.0_Path")
+        exists("DotNetCoreSDK11.0_Path")
     }
 })
 

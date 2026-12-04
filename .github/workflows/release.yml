@@ -11,6 +11,7 @@ jobs:
       packages: write
     uses: HydrologicEngineeringCenter/dotnet-workflows/.github/workflows/release.yml@main
     with:
+      dotnet-version: '11.0.x'
       project-names: Consequences
       nuget-source: https://nuget.pkg.github.com/HydrologicEngineeringCenter/index.json
     secrets:
