@@ -1,4 +1,3 @@
-using Numerics.Data;
 using Numerics.Distributions;
 
 namespace Consequences.Occupancy;
@@ -12,11 +11,7 @@ public class UncertainOccupancyType
     public float? PriceIndex { get; init; }
     public int? ReconstructionPeriod { get; init; }
 
-    // UncertainOrdinate X values are depths in feet; Y distributions are damage fractions.
-    public UncertainOrderedPairedData? UncertainStructureDamageFunction { get; init; }
-    public UncertainOrderedPairedData? UncertainContentDamageFunction { get; init; }
-    public UncertainOrderedPairedData? UncertainOtherDamageFunction { get; init; }
-    public UncertainOrderedPairedData? UncertainVehicleDamageFunction { get; init; }
+    public Dictionary<DamageComponent, DamageFunctionFamily> ComponentDamageFunctions { get; init; } = new();
 
     // Foundation height offsets are in feet.
     public UnivariateDistributionBase? FoundationHeightUncertainty { get; init; }
