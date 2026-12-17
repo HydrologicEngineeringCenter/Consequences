@@ -7,16 +7,12 @@ public class UncertainOccupancyType
 {
     public string? Name { get; init; }
     public string? Description { get; init; }
-    public string? DamageCategory { get; init; }
 
-    public float? PriceIndex { get; init; }
-    public int? ReconstructionPeriod { get; init; }
+    public UncertainOrderedPairedData? ReconstructionPeriod { get; init; }
 
     // UncertainOrdinate X values are depths in feet; Y distributions are damage fractions.
     public UncertainOrderedPairedData? UncertainStructureDamageFunction { get; init; }
     public UncertainOrderedPairedData? UncertainContentDamageFunction { get; init; }
-    public UncertainOrderedPairedData? UncertainOtherDamageFunction { get; init; }
-    public UncertainOrderedPairedData? UncertainVehicleDamageFunction { get; init; }
 
     // Foundation height offsets are in feet.
     public UnivariateDistributionBase? FoundationHeightUncertainty { get; init; }
@@ -24,8 +20,6 @@ public class UncertainOccupancyType
     // Value uncertainty is a fractional adjustment to the mean; zero means no adjustment.
     public UnivariateDistributionBase? StructureValueUncertainty { get; init; }
     public UnivariateDistributionBase? ContentValueUncertainty { get; init; }
-    public UnivariateDistributionBase? OtherValueUncertainty { get; init; }
-    public UnivariateDistributionBase? VehicleValueUncertainty { get; init; }
 
     // Vehicle_Occupancy_Rate: people per evacuating vehicle.
     public byte? EvacuatingGroupSize { get; init; }
